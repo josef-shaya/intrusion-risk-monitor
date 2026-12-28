@@ -73,7 +73,8 @@ def main():
 
     if len(events) >= MAX_EVENTS:
         print("[WARNING] Event limit reached.")
-        assessment = assess_risk(events)
+
+    assessment = assess_risk(events)
 
     print("RISK ASSESSMENT")
     print(f"Risk score:          {assessment['score']}/100")
