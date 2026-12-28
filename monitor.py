@@ -8,8 +8,9 @@ import sys
 
 from collector import collect_events, CollectionError, MAX_EVENTS
 from demo_data import demo_events
+from risk import assess_risk
 
-VERSION = "0.2.0"
+VERSION = "0.3.0"
 
 
 def valid_hours(value):
@@ -73,6 +74,18 @@ def main():
     if len(events) >= MAX_EVENTS:
         print("[WARNING] Event limit reached.")
 
+    assessment = assess_risk(events)
+
+    print("RISK ASSESSMENT")
+    print(f"Risk score:          {assessment['score']}/100")
+    print(f"Risk level:          {assessment['level']}")
+    print(f"Flagged groups:      {assessment['flagged_groups']}")
+    print(f"Correlated groups:   {assessment['correlated_groups']}")
+    print(f"Events analyzed:     {assessment['analyzed_events']}")
+    print(f"Events skipped:      {assessment['skipped_events']}")
+    print(f"Reason: {assessment['reason']}")
+    print(f"Action: {assessment['action']}")
+    print("Risk indicators are not proof of intrusion.")
     return 0
 
 

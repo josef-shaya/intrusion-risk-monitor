@@ -8,7 +8,7 @@ def demo_events():
         {
             "timestamp": (now - timedelta(minutes=i)).isoformat(),
             "record_id": i + 1,
-            "event_id": 4625 if i < 5 else 4624,
+            "event_id": 4625 if i >= 3 else 4624,
             "account": "demo-user",
             "source_ip": "192.0.2.10",
             "logon_type": "3"
